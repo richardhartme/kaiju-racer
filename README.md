@@ -83,3 +83,7 @@ node --test
 ```
 
 The [race tests](test/race.test.js) exercise the simulation without a browser. To reproduce a layout in a test, pass a seed from `0` to `5` as the third argument to `new Race(id, racers, seed)`.
+
+## Licence
+
+Kaiju Racer is available under the [MIT licence](LICENSE).
