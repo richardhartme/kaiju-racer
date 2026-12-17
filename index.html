@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a41" />
+    <title>Kaiju Racer</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="lettering.js"></script>
+    <script defer src="race.js"></script>
+    <script defer src="music.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="sound" viewBox="0 0 16 16">
+          <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z" />
+          <path
+            class="waves"
+            d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 3h1v1h1v1h1v6h-1v1h-1v1h-1v-2h1v-1h1V6h-1V5h-1z"
+          />
+          <path class="mute" d="M10 6h1v1h1v1h1V7h1V6h1v2h-1v1h1v2h-1v-1h-1V9h-1v1h-1v1h-1V9h1V8h-1z" />
+        </symbol>
+        <symbol id="pad" viewBox="0 0 18 16">
+          <path
+            fill-rule="evenodd"
+            d="M3 3h12v1h1v2h1v4h1v3h-1v1h-3v-1h-1v-1h-1v-1H6v1H5v1H4v1H1v-1H0v-3h1V6h1V4h1z M4 5h1v2h2v1H5v2H4V8H2V7h2z M13 5h2v2h-2z M10 8h2v2h-2z"
+          />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 16 16"><path d="M3 3h4v10H3zm6 0h4v10H9z" /></symbol>
+        <symbol id="arrow" viewBox="0 0 7 7">
+          <path d="M0 3h4V2H3V1H2V0h2v1h1v1h1v1h1v1H6v1H5v1H4v1H2V6h1V5h1V4H0z" />
+        </symbol>
+        <symbol id="chev" viewBox="0 0 11 8">
+          <path
+            d="M0 0h3v1h1v1h1v1h1v2H5v1H4v1H3v1H0V7h1V6h1V5h1V3H2V2H1V1H0zm5 0h3v1h1v1h1v1h1v2h-1v1H9v1H8v1H5V7h1V6h1V5h1V3H7V2H6V1H5z"
+          />
+        </symbol>
+        <symbol id="flag" viewBox="0 0 17 16">
+          <path
+            d="M0 0h2v16H0zM2 0h3v3H2zm6 0h3v3H8zm6 0h3v3h-3zM5 3h3v3H5zm6 0h3v3h-3zM2 6h3v3H2zm6 0h3v3H8zm6 0h3v3h-3zM5 9h3v3H5zm6 0h3v3h-3z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <section id="menu" aria-labelledby="title">
+        <h1 id="title"><span class="sr">Kaiju Racer</span><canvas id="logo" aria-hidden="true"></canvas></h1>
+        <h2>
+          <svg><use href="#chev" /></svg><span data-text="SELECT YOUR KAIJU"></span
+          ><svg class="flip"><use href="#chev" /></svg>
+        </h2>
+        <div id="roster" role="group" aria-label="Kaiju selection"></div>
+        <button id="start" class="primary">
+          <svg><use href="#flag" /></svg><span data-text="START RACE"></span>
+        </button>
+        <div class="hints">
+          <span
+            ><kbd
+              ><svg class="flip"><use href="#arrow" /></svg></kbd
+            ><kbd
+              ><svg><use href="#arrow" /></svg></kbd
+            ><span data-text="SELECT"></span
+          ></span>
+          <span><kbd data-text="ENTER"></kbd><span data-text="START"></span></span>
+        </div>
+      </section>
+      <section id="track" aria-label="Race" hidden>
+        <canvas id="view"></canvas>
+        <div id="hud">
+          <div id="place"></div>
+          <div id="lap"></div>
+          <div id="time"></div>
+          <div id="corner" hidden>
+            <svg aria-hidden="true"><use href="#chev" /></svg><span id="cornerText"></span>
+          </div>
+          <div id="speed"></div>
+          <div id="ability">
+            <div id="powerLabel"></div>
+            <div id="powerBar"><div></div></div>
+          </div>
+          <div id="notice" role="status"></div>
+        </div>
+        <div id="touch">
+          <button data-action="left" aria-label="Turn left">
+            <svg class="flip"><use href="#arrow" /></svg>
+          </button>
+          <button data-action="right" aria-label="Turn right">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <button data-action="power" data-text="POWER"></button>
+          <button data-action="brake" data-text="BRAKE"></button>
+          <button data-action="drift" data-text="DRIFT"></button>
+        </div>
+      </section>
+      <div id="tools">
+        <button id="audio" aria-label="Sound" aria-pressed="true" title="Toggle sound (M)">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button id="help" aria-label="How to play" title="How to play">
+          <svg><use href="#pad" /></svg>
+        </button>
+        <button id="stop" aria-label="Pause" title="Pause (Esc)" hidden>
+          <svg><use href="#pause" /></svg>
+        </button>
+      </div>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title"></h2>
+      <div id="details"></div>
+      <div id="actions"></div>
+    </dialog>
+    <img hidden id="sky" alt="" src="assets/twilight.png" />
+    <img hidden id="karts" alt="" src="assets/karts.png" />
+  </body>
+</html>
